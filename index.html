@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFFWALL | Your Wall. Your Vibe.</title>
+<style>
+  :root {
+    --accent: #e66b3d;
+    --ink: #171717;
+    --muted: #5d5d5d;
+    --bg: #f6f5f1;
+    --white: #ffffff;
+    --line: #171717;
+    --max: 1232px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  h2 { font-size: 44px; text-transform: uppercase; }
+  h3 { font-size: 20px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .lead { color: var(--muted); font-size: 16px; max-width: 560px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 24px; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: var(--white); color: var(--ink); cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+    font-family: inherit;
+  }
+  .btn:hover { opacity: .85; }
+  .btn:active { transform: translateY(1px); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+  /* Announcement + nav */
+  .announce { background: var(--ink); color: var(--white); font-size: 12px; text-align: center; padding: 8px 16px; letter-spacing: 0.06em; }
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid #e3e1da; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.04em; }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-icons { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 22px; cursor: pointer; color: var(--ink); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 64px; }
+  .hero h1 { font-size: 72px; text-transform: uppercase; margin: 16px 0 20px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .gallery-main { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #cfd7e0, #8fa0b3); border: 1px solid #d6d3ca; }
+  .gallery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .gallery-row div { aspect-ratio: 3 / 4; border: 1px solid #d6d3ca; }
+  .ph-1 { background: linear-gradient(160deg, #1f2a44, #e66b3d); }
+  .ph-2 { background: linear-gradient(160deg, #222, #888); }
+  .ph-3 { background: linear-gradient(160deg, #f1e8d6, #c9b89a); }
+  .ph-4 { background: linear-gradient(160deg, #0f3d3e, #5fa8a0); }
+  .ph-5 { background: linear-gradient(160deg, #3a1f5c, #d17fb0); }
+  .ph-6 { background: linear-gradient(160deg, #ffffff, #d9d9d9); }
+  .ph-7 { background: linear-gradient(160deg, #2b2b2b, #e8c26b); }
+  .ph-8 { background: linear-gradient(160deg, #6b8f71, #e9e4d4); }
+  .ph-9 { background: linear-gradient(160deg, #1b1b1b, #7a1f1f); }
+  .ph-10 { background: linear-gradient(160deg, #a6c1d9, #f4efe3); }
+  .ph-11 { background: linear-gradient(160deg, #3d2b1f, #c08a5a); }
+  .ph-12 { background: linear-gradient(160deg, #ccc, #444); }
+
+  /* Ticker */
+  .ticker { border-top: 1px solid #e3e1da; border-bottom: 1px solid #e3e1da; overflow: hidden; white-space: nowrap; padding: 16px 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+
+  /* Brand highlights */
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #e3e1da; border-bottom: 1px solid #e3e1da; }
+  .highlights div { padding: 32px 24px; border-left: 1px solid #e3e1da; }
+  .highlights div:first-child { border-left: 0; }
+  .highlights strong { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* Section header row */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .section-head p { margin-top: 12px; color: var(--muted); }
+  .text-link { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+  /* Product cards */
+  .product-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .card { background: var(--white); border: 1px solid #e3e1da; }
+  .card-img { position: relative; aspect-ratio: 3 / 4; }
+  .card-tag { position: absolute; top: 12px; left: 12px; background: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; }
+  .wish { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--white); cursor: pointer; font-size: 16px; }
+  .wish[aria-pressed="true"] { color: var(--accent); }
+  .card-body { padding: 16px; }
+  .card-body .eyebrow { font-size: 11px; }
+  .card-body h3 { margin-top: 6px; font-size: 18px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e3e1da; padding: 12px 16px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* Storytelling */
+  .story { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .story ul { list-style: none; margin: 32px 0; }
+  .story li { font-size: 18px; padding: 14px 0; border-bottom: 1px solid #e3e1da; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .collage div { aspect-ratio: 3 / 4; border: 1px solid #d6d3ca; }
+  .collage div:nth-child(2) { margin-top: 32px; }
+
+  /* Collections */
+  .collections { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .collection { border: 1px solid #e3e1da; background: var(--white); }
+  .collection .ph { aspect-ratio: 4 / 5; }
+  .collection .meta { padding: 14px; }
+  .collection h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .collection p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Featured */
+  .featured { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  /* Promo banner */
+  .promo { position: relative; min-height: 420px; display: flex; align-items: center; background: linear-gradient(120deg, #1f2a44, #6b4d7a 60%, #e66b3d); color: var(--white); }
+  .promo h2 { font-size: 56px; max-width: 620px; }
+  .promo p { max-width: 520px; margin: 20px 0 32px; color: #f1ece2; }
+  .promo .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
+
+  /* Custom poster */
+  .custom { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+  .steps div { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .steps .eyebrow { font-size: 11px; }
+  .steps h3 { font-size: 15px; margin-top: 6px; }
+  .custom .ph-block { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #f1e8d6, #c9b89a); border: 1px solid #d6d3ca; }
+
+  /* Before / after */
+  .ba { position: relative; aspect-ratio: 16 / 7; overflow: hidden; border: 1px solid #d6d3ca; background: linear-gradient(90deg, #d6d3ca 0 50%, #1f2a44 50% 100%); }
+  .ba-label { position: absolute; top: 16px; background: rgba(0,0,0,.6); color: var(--white); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; }
+  .ba-label.l { left: 16px; }
+  .ba-label.r { right: 16px; }
+  .ba-range { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--white); }
+  .ba-range input { position: absolute; top: 50%; left: -200px; width: 400px; transform: translateY(-50%); }
+  .ba-wrap { position: relative; }
+  .ba-slider { width: 100%; margin-top: 12px; }
+
+  /* Customer gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gallery figure { border: 1px solid #d6d3ca; background: var(--white); }
+  .gallery .ph { aspect-ratio: 3 / 4; }
+  .gallery figcaption { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 12px; font-weight: 600; }
+
+  /* Why choose us + FAQ */
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .value { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .value h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+  .value p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-top: 80px; }
+  details { border-top: 1px solid #d6d3ca; padding: 18px 0; }
+  details:last-child { border-bottom: 1px solid #d6d3ca; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: '+'; font-size: 20px; }
+  details[open] summary::after { content: '–'; }
+  details p { margin-top: 12px; color: var(--muted); }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .review { background: var(--white); border: 1px solid #e3e1da; padding: 28px; }
+  .stars { color: var(--accent); letter-spacing: 3px; font-size: 14px; }
+  .review p { margin: 16px 0; color: var(--muted); }
+  .review .who { font-size: 13px; font-weight: 600; }
+  .review .what { font-size: 12px; color: var(--muted); }
+
+  /* Newsletter form (3 fields) */
+  .newsletter { background: var(--ink); color: var(--white); }
+  .newsletter .lead { color: #cfcac0; }
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .news-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; }
+  .news-form input {
+    font: inherit; font-size: 14px; color: var(--ink);
+    padding: 16px; border: 1px solid var(--white); border-radius: 2px; background: var(--white);
+    width: 100%;
+  }
+  .news-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .news-form input.invalid { border-color: #ff8a8a; outline: 2px solid #ff8a8a; outline-offset: 1px; }
+  .news-form .btn { background: var(--accent); border-color: var(--accent); color: var(--ink); white-space: nowrap; }
+  .form-msg { grid-column: 1 / -1; font-size: 14px; min-height: 20px; }
+  .form-msg.ok { color: #9fe6b4; }
+  .form-msg.err { color: #ffb0b0; }
+  .news-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .news-collage div { aspect-ratio: 3 / 4; border: 1px solid #3a3a3a; }
+
+  /* Final CTA */
+  .final { position: relative; min-height: 420px; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(160deg, #3a2b1f, #171717); color: var(--white); }
+  .final h2 { font-size: 56px; }
+  .final .btn-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .final .btn { background: transparent; color: var(--white); border-color: var(--white); }
+  .final .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+  /* Footer */
+  footer { background: var(--bg); border-top: 1px solid #e3e1da; padding: 64px 0 24px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+  .foot-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; }
+  .foot-grid li { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+  .foot-grid li a:hover { color: var(--ink); }
+  .foot-bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e3e1da; font-size: 12px; color: var(--muted); }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--white); padding: 14px 20px; font-size: 14px;
+    border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    h2 { font-size: 36px; }
+    .hero h1 { font-size: 56px; }
+    .product-row, .featured { grid-template-columns: repeat(2, 1fr); }
+    .collections { grid-template-columns: repeat(3, 1fr); }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .values { grid-template-columns: repeat(2, 1fr); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .promo h2, .final h2 { font-size: 44px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 56px 0; }
+    h2 { font-size: 30px; }
+    .nav-links, .nav-icons { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg); padding: 20px 24px; gap: 16px; border-bottom: 1px solid #e3e1da; }
+    .menu-toggle { display: block; }
+    .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 32px; }
+    .hero h1 { font-size: 44px; }
+    .highlights { grid-template-columns: repeat(2, 1fr); }
+    .highlights div:nth-child(3) { border-left: 0; }
+    .highlights div:nth-child(n+3) { border-top: 1px solid #e3e1da; }
+    .story, .custom, .news-grid, .faq { grid-template-columns: 1fr; gap: 32px; }
+    .steps { grid-template-columns: 1fr; }
+    .collage div:nth-child(2) { margin-top: 0; }
+    .collections { grid-template-columns: repeat(2, 1fr); }
+    .reviews { grid-template-columns: 1fr; }
+    .news-form { grid-template-columns: 1fr; }
+    .news-form .btn { width: 100%; justify-content: center; }
+    .promo, .final { min-height: 340px; }
+    .promo h2, .final h2 { font-size: 34px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .container { padding: 0 16px; }
+    .product-row, .featured, .gallery, .values { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+    .hero-ctas .btn { flex: 1 1 100%; justify-content: center; }
+    .highlights { grid-template-columns: 1fr; }
+    .highlights div { border-left: 0; border-top: 1px solid #e3e1da; }
+    .highlights div:first-child { border-top: 0; }
+    .gallery-row { gap: 8px; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="announce">Fresh poster drops every week.</div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">OFF<span>WALL</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#collections">Shop All</a></li>
+      <li><a href="#new">New Arrivals</a></li>
+      <li><a href="#featured">Best Sellers</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span aria-label="Search">Search</span>
+      <span aria-label="Account">Account</span>
+      <span aria-label="Wishlist">Wishlist</span>
+      <span aria-label="Bag">Bag</span>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section>
+    <div class="container hero">
+      <div>
+        <p class="eyebrow">Wall posters &amp; prints</p>
+        <h1>Your Wall.<br>Your Vibe.</h1>
+        <p class="lead">Your favourite characters. Your favourite artists. Your dream cars. Discover posters that make your space feel like you.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-accent" type="button">Shop Now &rarr;</button>
+          <button class="btn" type="button">Explore Collections &rarr;</button>
+        </div>
+      </div>
+      <div>
+        <div class="gallery-main ph-1" role="img" aria-label="Bedroom gallery wall of anime, car, movie and typography posters"></div>
+        <div class="gallery-row">
+          <div class="ph-2"></div>
+          <div class="ph-3"></div>
+          <div class="ph-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    Anime &bull; Movies &amp; TV &bull; Superheroes &bull; Cars &amp; Bikes &bull; Gaming &bull; Music &amp; Artists &bull; Sports Legends &bull; Aesthetic Living &bull; Motivational &bull; Minimalist
+  </div>
+
+  <!-- Brand highlights -->
+  <section style="padding: 0;">
+    <div class="container">
+      <div class="highlights">
+        <div><strong>Poster Designs.</strong></div>
+        <div><strong>Collections.</strong></div>
+        <div><strong>Multiple Sizes Available.</strong></div>
+        <div><strong>Packed With Care.</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New arrivals -->
+  <section id="new">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">New arrivals</p>
+          <h2>Fresh off the press</h2>
+        </div>
+        <a href="#collections" class="text-link">Shop All &rarr;</a>
+      </div>
+      <div class="product-row">
+        <article class="card">
+          <div class="card-img ph-1"><span class="card-tag">Anime</span><button class="wish" aria-label="Add Midnight Akina Drift to wishlist" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Anime Art</p><h3>Midnight Akina Drift</h3></div>
+          <div class="card-foot"><span>View</span><span>&rarr;</span></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-2"><span class="card-tag">Movies &amp; TV</span><button class="wish" aria-label="Add Spotlight Noir to wishlist" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Movies &amp; TV</p><h3>Spotlight Noir 1974</h3></div>
+          <div class="card-foot"><span>View</span><span>&rarr;</span></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-3"><span class="card-tag">Cars &amp; Bikes</span><button class="wish" aria-label="Add Alpine 911 GT to wishlist" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Cars &amp; Bikes</p><h3>Alpine 911 Pass</h3></div>
+          <div class="card-foot"><span>View</span><span>&rarr;</span></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-6"><span class="card-tag">Minimalist</span><button class="wish" aria-label="Add Swiss Sun Study 04 to wishlist" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Minimalist</p><h3>Swiss Sun Study 04</h3></div>
+          <div class="card-foot"><span>View</span><span>&rarr;</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand storytelling -->
+  <section id="about" style="padding-top: 0;">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">Made for you</p>
+        <h2>Not just prints. A little piece of you.</h2>
+        <ul>
+          <li>Your favourite anime character.</li>
+          <li>That movie you never get tired of.</li>
+          <li>The car you dream about.</li>
+          <li>The artist you always listen to.</li>
+          <li>The game you can't stop playing.</li>
+          <li>Your Pinterest moodboard.</li>
+        </ul>
+        <p class="lead">Whatever makes you YOU, give it a place on your wall.</p>
+      </div>
+      <div class="collage">
+        <div class="ph-5"></div>
+        <div class="ph-7"></div>
+        <div class="ph-8"></div>
+        <div class="ph-9"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by collections -->
+  <section id="collections">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop by collections</p>
+          <h2>Currently obsessed with.</h2>
+          <p>Find your kind of vibe.</p>
+        </div>
+      </div>
+      <div class="collections">
+        <a class="collection" href="#collections"><div class="ph ph-1"></div><div class="meta"><h3>Anime Universe</h3><p>Anime Art</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-2"></div><div class="meta"><h3>Movies &amp; TV Series</h3><p>Movies &amp; TV</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-3"></div><div class="meta"><h3>Superheroes</h3><p>Superheroes</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-4"></div><div class="meta"><h3>Cars &amp; Bikes</h3><p>Cars &amp; Bikes</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-5"></div><div class="meta"><h3>Gaming World</h3><p>Gaming</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-6"></div><div class="meta"><h3>Music &amp; Artists</h3><p>Music</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-7"></div><div class="meta"><h3>Sports Legends</h3><p>Sports</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-8"></div><div class="meta"><h3>Aesthetic Living</h3><p>Aesthetic</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-9"></div><div class="meta"><h3>Motivational</h3><p>Motivational</p></div></a>
+        <a class="collection" href="#collections"><div class="ph ph-10"></div><div class="meta"><h3>Minimalist</h3><p>Minimalist</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured posters -->
+  <section id="featured" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured posters</p>
+          <h2>Best sellers</h2>
+        </div>
+        <a href="#collections" class="text-link">View All &rarr;</a>
+      </div>
+      <div class="featured">
+        <article class="card">
+          <div class="card-img ph-3"><button class="wish" aria-label="Wishlist Alpine 911 Pass" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Cars &amp; Bikes</p><h3>Alpine 911 Pass</h3></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-8"><button class="wish" aria-label="Wishlist Analog Groove 08" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Music &amp; Artists</p><h3>Analog Groove 08</h3></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-9"><button class="wish" aria-label="Wishlist Mecha Cockpit HUD" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Gaming World</p><h3>Mecha Cockpit HUD</h3></div>
+        </article>
+        <article class="card">
+          <div class="card-img ph-11"><button class="wish" aria-label="Wishlist Golden Hour Court" aria-pressed="false">&#9825;</button></div>
+          <div class="card-body"><p class="eyebrow">Sports Legends</p><h3>Golden Hour Court</h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial promo banner -->
+  <section style="padding: 0;">
+    <div class="promo">
+      <div class="container">
+        <h2>Make your space feel like you.</h2>
+        <p>Your favourite characters. Your favourite memories. Your favourite style. Bring everything you love into your space.</p>
+        <a class="btn" href="#collections">Shop Now &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom poster experience -->
+  <section>
+    <div class="container custom">
+      <div>
+        <p class="eyebrow">Custom posters</p>
+        <h2>You bring the vibe. We make the poster.</h2>
+        <p class="lead" style="margin-top: 16px;">Have a design, photo or idea in mind? Explore personalised poster options and create something that feels uniquely yours.</p>
+        <div class="steps">
+          <div><p class="eyebrow">01 &mdash;</p><h3>Send your idea</h3></div>
+          <div><p class="eyebrow">02 &mdash;</p><h3>We design</h3></div>
+          <div><p class="eyebrow">03 &mdash;</p><h3>Make it yours</h3></div>
+        </div>
+        <a class="btn" href="#collections">Explore Options &rarr;</a>
+      </div>
+      <div class="ph-block" role="img" aria-label="Creative designer workspace with poster prints and colour swatches"></div>
+    </div>
+  </section>
+
+  <!-- Before / after -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Before &amp; after</p>
+          <h2>See the wall transformation</h2>
+        </div>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba" id="ba">
+          <span class="ba-label l">Before</span>
+          <span class="ba-label r">After</span>
+          <div class="ba-range" id="baLine"></div>
+        </div>
+        <input class="ba-slider" type="range" min="0" max="100" value="50" id="baSlider" aria-label="Before and after slider">
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer gallery -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Customer gallery</p>
+          <h2>Walls our customers made</h2>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><div class="ph ph-4"></div><figcaption>Gaming Setup</figcaption></figure>
+        <figure><div class="ph ph-10"></div><figcaption>College Hostel Room</figcaption></figure>
+        <figure><div class="ph ph-6"></div><figcaption>Aesthetic Desk Setup</figcaption></figure>
+        <figure><div class="ph ph-2"></div><figcaption>Bedroom Gallery</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us + FAQ -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Why choose us</p>
+          <h2>Good prints. Good people.</h2>
+        </div>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Designs for every vibe</h3><p>From anime to aesthetics, find something that feels like you.</p></div>
+        <div class="value"><h3>Prints worth displaying</h3><p>Explore our available materials, sizes and finishes.</p></div>
+        <div class="value"><h3>Packed with care</h3><p>We prepare every order with care.</p></div>
+        <div class="value"><h3>Personal support</h3><p>Questions about your order? We're here to help.</p></div>
+      </div>
+      <div class="faq">
+        <div><p class="eyebrow">FAQ</p><h2 style="font-size: 36px;">Quick answers</h2></div>
+        <div>
+          <details><summary>Are the posters available in multiple sizes?</summary><p>Yes. Explore our available materials, sizes and finishes on each product page.</p></details>
+          <details><summary>How are my posters packed?</summary><p>We prepare every order with care so your prints arrive in great condition.</p></details>
+          <details><summary>Can I request a custom poster?</summary><p>Yes. Send us your design, photo or idea and we'll help you create something personal.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer reviews -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reviews</p>
+          <h2>Love from your walls.</h2>
+        </div>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"[Customer review placeholder &mdash; real buyer feedback will appear here once collected.]"</p>
+          <div class="who">[Customer Name]</div>
+          <div class="what">Purchased: [Poster Title]</div>
+        </article>
+        <article class="review">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"[Customer review placeholder &mdash; real buyer feedback will appear here once collected.]"</p>
+          <div class="who">[Customer Name]</div>
+          <div class="what">Purchased: [Poster Title]</div>
+        </article>
+        <article class="review">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"[Customer review placeholder &mdash; real buyer feedback will appear here once collected.]"</p>
+          <div class="who">[Customer Name]</div>
+          <div class="what">Purchased: [Poster Title]</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter: 3 fields only -->
+  <section class="newsletter" id="newsletter">
+    <div class="container news-grid">
+      <div>
+        <p class="eyebrow" style="color:#cfcac0;">Newsletter</p>
+        <h2>Stay inspired. Get the latest poster drops.</h2>
+        <p class="lead" style="margin-top: 16px;">Be the first to discover new collections, exclusive designs, and exciting offers for your walls.</p>
+      </div>
+      <div>
+        <form id="signupForm" novalidate>
+          <div class="news-form">
+            <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" required>
+            <input type="email" id="email" name="email" placeholder="Email Address" autocomplete="email" required>
+            <input type="tel" id="phone" name="phone" placeholder="Phone Number" autocomplete="tel" required>
+            <button class="btn" type="submit" id="submitBtn">Join the Community &rarr;</button>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" style="padding: 0;">
+    <div class="container">
+      <h2>Your walls. Your world.</h2>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="#collections">Shop Now &rarr;</a>
+        <a class="btn" href="#collections">Explore Collections &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">OFF<span>WALL</span></div>
+        <p class="eyebrow" style="margin-top: 12px;">Your walls. Your world.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#collections">Shop All</a></li>
+          <li><a href="#new">New Arrivals</a></li>
+          <li><a href="#featured">Best Sellers</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#collections">Anime</a></li>
+          <li><a href="#collections">Movies</a></li>
+          <li><a href="#collections">Superheroes</a></li>
+          <li><a href="#collections">Cars &amp; Bikes</a></li>
+          <li><a href="#collections">Gaming</a></li>
+          <li><a href="#collections">Music</a></li>
+          <li><a href="#collections">Sports</a></li>
+          <li><a href="#collections">Aesthetic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 OFFWALL. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ===== Config =====
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5ywyotIdFc3bY3EG70q4xQu7pGzLR9TiOsZoSD_SvqF4Lazf1pzYUD5P9ELe0vrinlg/exec";
+
+  // ===== Mobile menu =====
+  var menuToggle = document.getElementById("menuToggle");
+  var navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // ===== Wishlist toggles =====
+  document.querySelectorAll(".wish").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", String(!on));
+      btn.innerHTML = on ? "&#9825;" : "&#9829;";
+    });
+  });
+
+  // ===== Before / after slider =====
+  var baSlider = document.getElementById("baSlider");
+  var baLine = document.getElementById("baLine");
+  var ba = document.getElementById("ba");
+  function updateBA() {
+    var v = baSlider.value;
+    ba.style.background = "linear-gradient(90deg, #d6d3ca 0 " + v + "%, #1f2a44 " + v + "% 100%)";
+    baLine.style.left = v + "%";
+  }
+  baSlider.addEventListener("input", updateBA);
+  updateBA();
+
+  // ===== Toast =====
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3500);
+  }
+
+  // ===== Form =====
+  var form = document.getElementById("signupForm");
+  var nameInput = document.getElementById("name");
+  var emailInput = document.getElementById("email");
+  var phoneInput = document.getElementById("phone");
+  var submitBtn = document.getElementById("submitBtn");
+  var formMsg = document.getElementById("formMsg");
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setMsg(text, type) {
+    formMsg.textContent = text;
+    formMsg.className = "form-msg" + (type ? " " + type : "");
+  }
+
+  function validate() {
+    var ok = true;
+    [nameInput, emailInput, phoneInput].forEach(function (el) { el.classList.remove("invalid"); });
+    if (!nameInput.value.trim()) { nameInput.classList.add("invalid"); ok = false; }
+    if (!EMAIL_RE.test(emailInput.value.trim())) { emailInput.classList.add("invalid"); ok = false; }
+    if (phoneInput.value.trim().replace(/\D/g, "").length < 7) { phoneInput.classList.add("invalid"); ok = false; }
+    return ok;
+  }
+
+  function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+    submitBtn.textContent = isLoading ? "Joining..." : "Join the Community \u2192";
+  }
+
+  function showSuccess() {
+    setLoading(false);
+    form.reset();
+    setMsg("Thanks for joining! We'll keep you posted on new drops.", "ok");
+    showToast("You're on the list.");
+  }
+
+  function showError() {
+    setLoading(false);
+    setMsg("Something went wrong. Please try again in a moment.", "err");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      setMsg("Please enter a valid name, email and phone number.", "err");
+      return;
+    }
+    setLoading(true);
+    setMsg("Submitting...", "");
+
+    var params = new URLSearchParams({
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      phone: phoneInput.value.trim()
+    });
+    var url = SCRIPT_URL + "?" + params.toString();
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); });
+  });
+</script>
+</body>
+</html>
